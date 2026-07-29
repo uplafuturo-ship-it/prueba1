@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Programa Abierto UPLA 2026-2030</title>
+  <meta name="description" content="Síntesis web del Programa Abierto de Gobierno Universitario UPLA 2026-2030, basada exclusivamente en el PDF proporcionado." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              200: '#a5f3fc',
+              300: '#67e8f9',
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#0891b2',
+              700: '#0e7490',
+              800: '#155e75',
+              900: '#164e63'
+            }
+          },
+          boxShadow: {
+            soft: '0 20px 60px rgba(8, 145, 178, 0.14)'
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top, rgba(34, 211, 238, 0.14), transparent 34%),
+        linear-gradient(180deg, #dff5fb 0%, #eef7fa 22%, #f8fafc 100%);
+    }
+    #ova-root, #ova-root * { box-sizing: border-box !important; }
+    #ova-root h1, #ova-root h2, #ova-root h3, #ova-root h4, #ova-root h5, #ova-root h6,
+    #ova-root p, #ova-root ul, #ova-root ol, #ova-root li, #ova-root figure {
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    #ova-root a { text-decoration: none !important; }
+    #ova-root button { font: inherit !important; }
+    #ova-root .ova-shell {
+      position: relative !important;
+      overflow: hidden !important;
+      background:
+        radial-gradient(circle at 10% 8%, rgba(103,232,249,.18), transparent 20%),
+        radial-gradient(circle at 88% 4%, rgba(34,211,238,.13), transparent 22%),
+        linear-gradient(180deg, #f3fbfd 0%, #f8fafc 22%, #f8fafc 100%) !important;
+      min-height: 100vh !important;
+    }
+    #ova-root .ova-shell::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .55;
+      background-image:
+        radial-gradient(circle at 15% 14%, rgba(255,255,255,.9) 0, transparent 16%),
+        radial-gradient(circle at 82% 12%, rgba(255,255,255,.65) 0, transparent 15%),
+        linear-gradient(115deg, rgba(255,255,255,.22), transparent 40%);
+      z-index: 0;
+    }
+    #ova-root .glass-line {
+      background: linear-gradient(90deg, rgba(103,232,249,.5), rgba(34,211,238,.08), transparent) !important;
+      height: 1px !important;
+    }
+    #ova-root .hero-grid {
+      position: relative !important;
+      isolation: isolate !important;
+      overflow: hidden !important;
+      background-image:
+        radial-gradient(circle at 16% 20%, rgba(34,211,238,0.18), transparent 22%),
+        radial-gradient(circle at 82% 10%, rgba(125,211,252,0.18), transparent 20%),
+        linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0));
+    }
+    #ova-root .hero-grid > * {
+      position: relative;
+      z-index: 2;
+    }
+    #ova-root .hero-bg-media {
+      position: absolute;
+      inset: -8% -4% -4% -4%;
+      z-index: -3;
+      pointer-events: none;
+      background-image:
+        linear-gradient(112deg, rgba(4,18,34,0.88) 0%, rgba(8,64,95,0.76) 34%, rgba(8,126,144,0.48) 68%, rgba(18,56,92,0.64) 100%),
+        radial-gradient(circle at 78% 18%, rgba(103,232,249,0.22), transparent 24%),
+        radial-gradient(circle at 18% 78%, rgba(59,130,246,0.16), transparent 26%),
+        url('https://movilidadnacional.cl/wp-content/uploads/2022/04/FOTO-1024x680.jpg');
+      background-size: cover;
+      background-position: center 24%;
+      background-repeat: no-repeat;
+      transform: translate3d(0, var(--hero-parallax, 0px), 0) scale(1.08);
+      transform-origin: center center;
+      will-change: transform;
+      transition: transform 180ms linear;
+      filter: saturate(1.02) contrast(1.02);
+    }
+    #ova-root .hero-grid::before {
+      content: "";
+      position: absolute;
+      inset: auto -8% -8% -8%;
+      height: 42%;
+      pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='rgba(255,255,255,0.16)' d='M0,192L48,186.7C96,181,192,171,288,149.3C384,128,480,96,576,101.3C672,107,768,149,864,160C960,171,1056,149,1152,138.7C1248,128,1344,128,1392,128L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'/%3E%3Cpath fill='rgba(103,232,249,0.16)' d='M0,256L60,240C120,224,240,192,360,176C480,160,600,160,720,181.3C840,203,960,245,1080,240C1200,235,1320,181,1380,154.7L1440,128L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z'/%3E%3C/svg%3E") center bottom / cover no-repeat;
+      opacity: .9;
+      z-index: -1;
+    }
+    #ova-root .hero-grid::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(5,18,33,.12) 0%, rgba(5,18,33,.28) 100%),
+        linear-gradient(120deg, rgba(8,145,178,.18), transparent 42%);
+      z-index: -2;
+    }
+    #ova-root .banner-panel {
+      background: linear-gradient(180deg, rgba(2,12,24,0.08), rgba(2,12,24,0.16)) !important;
+      min-height: calc(100vh - 4rem);
+    }
+    #ova-root .page-panel {
+      position: relative !important;
+      overflow: hidden !important;
+      min-height: calc(100vh - 4rem) !important;
+      display: flex !important;
+      align-items: flex-start !important;
+      padding-top: 2rem !important;
+      padding-bottom: 2.5rem !important;
+      scroll-margin-top: 5rem !important;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(56,189,248,.16), transparent 18%),
+        radial-gradient(circle at 88% 10%, rgba(34,211,238,.18), transparent 20%),
+        linear-gradient(180deg, rgba(255,255,255,.58) 0%, rgba(240,249,255,.72) 100%) !important;
+    }
+    #ova-root .page-panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .65;
+      background:
+        linear-gradient(rgba(14,116,144,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14,116,144,.045) 1px, transparent 1px);
+      background-size: 84px 84px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,.8), rgba(0,0,0,.18));
+    }
+    #ova-root .page-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 260' preserveAspectRatio='none'%3E%3Cpath d='M0 120C98 84 196 47 294 52c98 4 196 51 294 63s196-12 294-38c98-25 196-51 294-41 98 11 196 57 294 73s196 0 294-21v172H0Z' fill='rgba(14,116,144,0.08)'/%3E%3Cpath d='M0 174c98-26 196-52 294-47 98 4 196 39 294 52 98 12 196 4 294-22 98-25 196-68 294-68s196 43 294 64c98 22 196 21 294 0v107H0Z' fill='rgba(34,211,238,0.12)'/%3E%3Cpath d='M0 207c133-24 266-49 400-37 134 11 267 59 400 63 133 3 266-38 400-42 134-5 267 26 400 31v38H0Z' fill='rgba(125,211,252,0.24)'/%3E%3C/svg%3E") center bottom / cover no-repeat,
+        radial-gradient(circle at 88% 18%, rgba(34,211,238,.24) 0%, rgba(34,211,238,.1) 24%, transparent 56%),
+        radial-gradient(circle at 14% 76%, rgba(56,189,248,.16) 0%, transparent 30%);
+      opacity: .95;
+    }
+    #ova-root .page-panel > div {
+      position: relative !important;
+      z-index: 1 !important;
+    }
+    #ova-root .page-panel > div::before {
+      content: "";
+      position: absolute;
+      top: -1.5rem;
+      right: 2rem;
+      width: 16rem;
+      height: 16rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(34,211,238,.22);
+      box-shadow:
+        0 0 0 24px rgba(34,211,238,.05),
+        0 0 0 56px rgba(34,211,238,.03);
+      opacity: .95;
+      pointer-events: none;
+      filter: blur(.2px);
+    }
+    #ova-root .content-page {
+      display: none !important;
+      min-height: calc(100vh - 4rem) !important;
+    }
+    #ova-root .content-page.active-page {
+      display: flex !important;
+      align-items: flex-start !important;
+    }
+    #ova-root #inicio.content-page.active-page {
+      display: block !important;
+    }
+    #ova-root .page-actions {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: space-between !important;
+      gap: 1rem !important;
+      margin-top: 2rem !important;
+      padding-top: 1.5rem !important;
+      border-top: 1px solid rgba(148, 163, 184, 0.22) !important;
+      position: relative !important;
+      z-index: 1 !important;
+    }
+    #ova-root .page-actions a {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: .5rem !important;
+      border-radius: 9999px !important;
+      padding: .9rem 1.3rem !important;
+      font-weight: 700 !important;
+      background: linear-gradient(135deg, #0f4c61, #0b728d) !important;
+      color: #fff !important;
+      box-shadow: 0 16px 40px rgba(14,116,144,.2) !important;
+      border: 1px solid rgba(103,232,249,.16) !important;
+    }
+    #ova-root .page-actions a.secondary {
+      background: rgba(255,255,255,.72) !important;
+      color: #164e63 !important;
+      border: 1px solid rgba(34,211,238,.28) !important;
+      box-shadow: 0 8px 24px rgba(15,23,42,.06) !important;
+      backdrop-filter: blur(10px) !important;
+    }
+    #ova-root .axis-card {
+      position: relative !important;
+      overflow: hidden !important;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.92), rgba(240,249,255,.9)) !important;
+      box-shadow: 0 18px 52px rgba(15, 23, 42, 0.09) !important;
+      border-color: rgba(56,189,248,.24) !important;
+      backdrop-filter: blur(10px) !important;
+    }
+    #ova-root .axis-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, #22d3ee, #38bdf8, rgba(56,189,248,.08));
+      opacity: .95;
+    }
+    #ova-root .axis-card::after {
+      content: "";
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 7rem;
+      height: 7rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(34,211,238,.16);
+      box-shadow: 0 0 0 14px rgba(34,211,238,.045);
+      opacity: .9;
+      pointer-events: none;
+    }
+    #ova-root .axis-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 26px 60px rgba(14,116,144,.14);
+    }
+    #ova-root .mobile-menu { display: none; }
+    #ova-root .mobile-menu.open { display: block; }
+    #ova-root details {
+      position: relative !important;
+      overflow: hidden !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 10px 28px rgba(15,23,42,.04) !important;
+    }
+    #ova-root details::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 4px;
+      background: linear-gradient(180deg, rgba(34,211,238,.75), rgba(14,116,144,.2));
+    }
+    #ova-root details[open] summary .chev {
+      transform: rotate(180deg);
+    }
+    #ova-root summary { list-style: none; }
+    #ova-root summary::-webkit-details-marker { display: none; }
+    #ova-root .quote-mark {
+      font-size: 5rem;
+      line-height: 1;
+      color: rgba(34, 211, 238, 0.22);
+    }
+    #ova-root .shadow-soft {
+      box-shadow: 0 20px 60px rgba(8, 145, 178, 0.12) !important;
+    }
+    #ova-root .content-page.page-is-visible .page-panel::after {
+      animation: pageWaveDrift 16s ease-in-out infinite alternate;
+    }
+    #ova-root .content-page.page-is-visible .page-panel > div::before {
+      animation: orbitPulse 7s ease-in-out infinite;
+    }
+    #ova-root .reveal-item {
+      opacity: 0;
+      transform: translateY(34px) scale(.985);
+      filter: blur(10px);
+      will-change: transform, opacity, filter;
+    }
+    #ova-root .page-is-visible .reveal-item {
+      animation: revealRise .9s cubic-bezier(.2,.75,.22,1) forwards;
+      animation-delay: var(--reveal-delay, 0ms);
+    }
+    #ova-root .reveal-item.reveal-soft {
+      transform: translateY(22px) scale(.992);
+      filter: blur(6px);
+    }
+    #ova-root .page-is-visible .reveal-item.reveal-soft {
+      animation-duration: .78s;
+    }
+    #ova-root .page-is-visible .axis-card,
+    #ova-root .page-is-visible details,
+    #ova-root .page-is-visible .shadow-soft {
+      box-shadow: 0 20px 64px rgba(15,23,42,.08), 0 0 0 1px rgba(255,255,255,.4) inset !important;
+    }
+    @keyframes revealRise {
+      0% {
+        opacity: 0;
+        transform: translateY(34px) scale(.985);
+        filter: blur(10px);
+      }
+      55% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+    @keyframes pageWaveDrift {
+      0% {
+        transform: translate3d(-1.5%, 0, 0) scale(1.02);
+      }
+      100% {
+        transform: translate3d(1.5%, -1.2%, 0) scale(1.05);
+      }
+    }
+    @keyframes orbitPulse {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: .88;
+      }
+      50% {
+        transform: scale(1.06) rotate(10deg);
+        opacity: 1;
+      }
+    }
+    @media (max-width: 768px) {
+      #ova-root .page-panel::before {
+        width: 16rem;
+        height: 16rem;
+        top: -5rem;
+        right: -5rem;
+      }
+      #ova-root .page-panel::after,
+      #ova-root .hero-grid::before {
+        opacity: .55;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #ova-root *, #ova-root *::before, #ova-root *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="ova-root" style="font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important; color: #0f172a !important; margin: 0 !important; padding: 0 !important; background: #f9fafb !important; line-height: 1.6 !important;">
+    <div class="ova-shell">
+      <header class="fixed top-0 inset-x-0 z-50 border-b border-white/10 bg-brand-900/95 backdrop-blur" style="background-color: rgba(22,78,99,0.95) !important;">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-16">
+            <a href="#inicio" class="flex items-center gap-3 text-white">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 border border-white/10">
+                <i data-lucide="landmark" class="w-5 h-5 text-brand-400"></i>
+              </span>
+              <span class="leading-tight">
+                <strong class="block text-sm sm:text-base" style="color: #ffffff !important; font-weight: 800 !important;">Programa Abierto UPLA</strong>
+                <span class="block text-xs text-cyan-100" style="color: #cffafe !important;">2026-2030 · Web HTML5</span>
+              </span>
+            </a>
+            <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-cyan-50">
+              <a href="#inicio" class="hover:text-brand-400 transition">Inicio</a>
+              <a href="#introduccion" class="hover:text-brand-400 transition">Introducción</a>
+              <a href="#eje-1" class="hover:text-brand-400 transition">Eje I</a>
+              <a href="#eje-2" class="hover:text-brand-400 transition">Eje II</a>
+              <a href="#eje-3" class="hover:text-brand-400 transition">Eje III</a>
+              <a href="#eje-4" class="hover:text-brand-400 transition">Eje IV</a>
+              <a href="#eje-5" class="hover:text-brand-400 transition">Eje V</a>
+              <a href="#cierre" class="hover:text-brand-400 transition">Cierre</a>
+              <a href="#documento" class="hover:text-brand-400 transition">Alberto Madrid</a>
+            </nav>
+            <button id="menu-toggle" class="lg:hidden inline-flex items-center justify-center h-11 w-11 rounded-xl border border-white/10 text-white bg-white/5" aria-label="Abrir menú">
+              <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+          </div>
+          <div id="mobile-menu" class="mobile-menu lg:hidden pb-4">
+            <div class="grid gap-2 rounded-2xl border border-white/10 bg-white/5 p-3">
+              <a href="#inicio" class="mobile-link rounded-xl px-3 py-2 text-sm font-semibold text-white">Inicio</a>
+              <a href="#introduccion" class="mobile-link rounded-xl px-3 py-2 text-sm font-semibold text-white">Introducción</a>
+              <a href="#eje-1" class="mobile-link rounded-xl px-3 py-2 text-sm font-semibold text-white">Eje I</a>
+              <a href="#eje-2" class="mobile-link rounded-xl px-3 py-2 text-sm font-semibold text-white">Eje II</a>
+              <a href="#eje-3" class="mobile-link rounded-xl px-3 py-2 text-sm font-semibold text-white">Eje III</a>
+              <a href="#eje-4" class="mobile-link rounded-xl px-3 py-2 text-sm font-semibold text-white">Eje IV</a>
+              <a href="#eje-5" class="mobile-link rounded-xl px-3 py-2 text-sm font-semibold text-white">Eje V</a>
+              <a href="#cierre" class="mobile-link rounded-xl px-3 py-2 text-sm font-semibold text-white">Cierre</a>
+              <a href="#documento" class="mobile-link rounded-xl px-3 py-2 text-sm font-semibold text-white">Alberto Madrid</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="pt-16">
+        <section id="inicio" class="content-page relative overflow-hidden">
+          <div class="hero-grid banner-panel">
+            <div class="hero-bg-media" aria-hidden="true"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 lg:py-28">
+              <div class="grid lg:grid-cols-[1.15fr_.85fr] gap-10 items-start">
+                <div class="space-y-5 lg:-mt-3">
+                  <div class="space-y-4">
+                    <p class="text-sm sm:text-base font-semibold uppercase tracking-[0.22em] text-cyan-100" style="color:#cffafe !important;">Programa abierto de gobierno universitario</p>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white" style="color:#ffffff !important; line-height:1.02 !important;">
+                      UPLA 2026-2030
+                    </h1>
+                    <p class="text-2xl sm:text-3xl font-bold text-cyan-100" style="color:#ecfeff !important; line-height:1.15 !important;">
+                      Hacia una Universidad Estatal Compleja y de Excelencia
+                    </p>
+                  </div>
+                  <div class="max-w-3xl space-y-4 text-base sm:text-lg text-cyan-50" style="color:#ecfeff !important;">
+                    <p>La presente propuesta abierta, establece lineamientos iniciales para construir colectivamente un programa de gobernanza universitaria transparente, participativa y orientada a la mejora continua. Sus líneas de acción en docencia, investigación, creación artística, gestión, calidad y vinculación con el medio buscan abrir espacios de diálogo, recoger opiniones y generar acuerdos con los distintos estamentos y actores institucionales.</p>
+                    <p>De este modo, los compromisos definitivos serán enriquecidos y validados por la comunidad, traduciendo sus aportes en acciones verificables y sostenibles.</p>
+                    <p><strong style="color:#ffffff !important; font-weight:800 !important;">Conducir una nueva etapa para la Universidad de Playa Ancha</strong></p>
+                    <p>La Universidad de Playa Ancha ocupa un lugar singular entre las universidades estatales chilenas. A lo largo de su historia ha construido una identidad profundamente vinculada a la educación pública, las artes, las humanidades, la investigación, la creación y el compromiso con los territorios. Esa identidad constituye su mayor fortaleza y el punto de partida para proyectar una nueva etapa de desarrollo institucional.</p>
+                    <p>Hoy la Universidad dispone de capacidades que hace algunos años parecían difíciles de alcanzar. El fortalecimiento de su proyecto académico, el crecimiento de la investigación, la creación, la innovación y el postgrado, junto con la consolidación de una cultura orientada a la calidad y la mejora continua, permiten mirar el futuro con confianza y asumir desafíos de mayor envergadura. La responsabilidad de la próxima Rectoría será integrar esas capacidades en un proyecto institucional coherente, capaz de fortalecer la misión pública de la Universidad y proyectarla con una visión de largo plazo.</p>
+                  </div>
+                  <div class="glass-line h-px w-full"></div>
+                  <div class="grid sm:grid-cols-3 gap-4">
+                    <article class="rounded-2xl border border-brand-100 bg-white/90 p-5 shadow-soft">
+                      <p class="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Horizonte</p>
+                      <p class="mt-2 text-2xl font-black text-brand-900">2026–2030</p>
+                    </article>
+                    <article class="rounded-2xl border border-brand-100 bg-white/90 p-5 shadow-soft">
+                      <p class="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Arquitectura programática</p>
+                      <p class="mt-2 text-2xl font-black text-brand-900">5 ejes</p>
+                    </article>
+                    <article class="rounded-2xl border border-brand-100 bg-white/90 p-5 shadow-soft">
+                      <p class="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Base declarada</p>
+                      <p class="mt-2 text-2xl font-black text-brand-900">Excelencia pública</p>
+                    </article>
+                  </div>
+                </div>
+
+                <aside class="rounded-[2rem] border border-brand-100 bg-slate-950 p-6 sm:p-8 shadow-soft" style="background:#082f49 !important;">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <p class="text-xs font-bold uppercase tracking-[0.22em] text-brand-400">Idea fuerza</p>
+                      <h2 class="mt-3 text-2xl sm:text-3xl font-black text-white" style="color:#ffffff !important;">Fortalecer las capacidades de la Universidad para ampliar las capacidades del país</h2>
+                    </div>
+                    <i data-lucide="arrow-up-right" class="w-7 h-7 text-brand-400 flex-shrink-0"></i>
+                  </div>
+                  <div class="mt-6 space-y-4 text-sm sm:text-base text-cyan-50" style="color:#ecfeff !important;">
+                    <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                      <p class="font-bold text-white">Palabras iniciales</p>
+                      <p class="mt-2 text-cyan-50">Conducir una nueva etapa para la Universidad de Playa Ancha.</p>
+                    </div>
+                    <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                      <p class="font-bold text-white">Propósito transversal</p>
+                      <p class="mt-2 text-cyan-50">Construir confianza, convocar a la comunidad y ejercer un liderazgo con visión estratégica, diálogo, responsabilidad pública y decisiones sustentadas en evidencia.</p>
+                    </div>
+                    <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                      <p class="font-bold text-white">Sentido del programa</p>
+                      <p class="mt-2 text-cyan-50">No continuar una administración ni comenzar desde cero, sino conducir una nueva etapa de desarrollo institucional.</p>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="introduccion" class="content-page page-panel py-16 sm:py-20">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid xl:grid-cols-[.9fr_1.1fr] gap-8 lg:gap-12 items-start">
+              <div class="space-y-5">
+                <span class="inline-flex items-center gap-2 rounded-full bg-brand-50 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-800 border border-brand-100">Introducción</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-brand-900">Una propuesta para conducir el desarrollo institucional</h2>
+                <p class="text-slate-700 text-lg">La propuesta entiende que la fortaleza de una universidad reside en su capacidad para integrar conocimiento, personas y recursos en torno a un propósito compartido, transformando los desafíos del presente en oportunidades de desarrollo futuro.</p>
+                <div class="space-y-4 text-slate-700 text-[1.05rem] leading-8 max-w-3xl">
+                  <p>El Programa se estructura en torno a cinco ejes estratégicos que representan las capacidades que la Universidad deberá fortalecer para consolidar una nueva etapa de desarrollo institucional. Cada uno aborda una dimensión esencial de la misión universitaria y, en conjunto, configuran una visión integrada para proyectar una universidad estatal compleja, capaz de responder con excelencia a los desafíos de la educación superior, ampliar su contribución al desarrollo del país y ejercer plenamente su misión pública. Esta arquitectura orientará la conducción institucional durante el período 2026-2030, asegurando que las decisiones estratégicas converjan hacia un propósito común y una visión compartida de largo plazo.</p>
+                  <p>Los ejes no deben entenderse como ámbitos independientes de gestión, sino como capacidades que se fortalecen de manera recíproca y hacen posible el desarrollo de la Universidad. Esta propuesta de gobierno asume que la excelencia académica, el desarrollo de las personas, la investigación, la creación artística, la innovación y una gobernanza moderna sólo alcanzan su máximo potencial cuando forman parte de un proyecto institucional que dialoga con el entorno. Gobernar una universidad estatal compleja significa precisamente generar las condiciones para que esa integración se traduzca en mayor calidad, mayor autonomía y una contribución cada vez más significativa al desarrollo de la Región de Valparaíso y del país.</p>
+                </div>
+                <div class="rounded-3xl border border-brand-100 bg-white p-6 shadow-soft">
+                  <p class="text-sm font-bold uppercase tracking-[0.18em] text-brand-700">Convicción de fondo</p>
+                  <p class="mt-3 text-slate-700">“Las universidades que aprenden son también las que mejor enfrentan la incertidumbre.”</p>
+                </div>
+              </div>
+              <div class="grid md:grid-cols-2 gap-4">
+                <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft md:col-span-2">
+                  <div class="flex items-center gap-3">
+                    <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-700 border border-brand-100">
+                      <i data-lucide="target" class="w-6 h-6"></i>
+                    </span>
+                    <div>
+                      <p class="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Horizonte rector</p>
+                      <h3 class="text-xl font-black text-brand-900">Conducir, articular e integrar</h3>
+                    </div>
+                  </div>
+                  <p class="mt-4 text-slate-700">La Rectoría propuesta se orienta a fortalecer la interacción entre formación técnica, formación profesional, postgrado, investigación, creación, innovación y vinculación con el medio, evitando el desarrollo aislado de estas funciones.</p>
+                </article>
+                <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
+                  <p class="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Conducción</p>
+                  <p class="mt-3 text-brand-900 font-semibold">Planificación estratégica, decisiones basadas en evidencia, evaluación permanente y cultura de mejora continua.</p>
+                </article>
+                <article class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
+                  <p class="text-xs font-bold uppercase tracking-[0.18em] text-brand-700">Resultado buscado</p>
+                  <p class="mt-3 text-brand-900 font-semibold">Una universidad estatal compleja, integrada, sostenible y con mayor contribución al desarrollo regional y nacional.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="ejes" class="content-page page-panel py-16 sm:py-20 bg-white border-y border-slate-200">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl space-y-4">
+              <span class="inline-flex items-center gap-2 rounded-full bg-brand-50 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-800 border border-brand-100">Cinco ejes estratégicos</span>
+              <h2 class="text-3xl sm:text-4xl font-black text-brand-900">Nuestro compromiso con el desarrollo de la Universidad</h2>
+              <p class="text-slate-700 text-lg">Los ejes se presentan como un modelo integrado de conducción institucional. No son áreas aisladas, sino capacidades que se fortalecen recíprocamente para avanzar hacia mayores niveles de complejidad, calidad y sostenibilidad.</p>
+            </div>
+
+            <div class="mt-8 rounded-3xl border border-brand-100 bg-brand-50 p-6 text-slate-700 shadow-soft">
+              <p class="font-semibold">Cada eje fue separado en su propia página/sección dentro del mismo HTML para facilitar lectura, navegación y uso en LMS.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="eje-1" class="content-page page-panel py-16 sm:py-20">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <article class="axis-card rounded-[2rem] border border-slate-200 bg-slate-50 p-6 sm:p-8 transition duration-300">
+                <div class="flex items-start gap-4">
+                  <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-900 text-white shadow-soft"><i data-lucide="shield-check" class="w-7 h-7 text-brand-400"></i></span>
+                  <div>
+                    <p class="text-xs font-black uppercase tracking-[0.2em] text-brand-700">Eje estratégico I</p>
+                    <h3 class="text-2xl font-black text-brand-900 mt-2">Gobernanza para una Universidad Sostenible</h3>
+                    <p class="mt-3 text-slate-700">La gobernanza constituye la principal capacidad estratégica para fortalecer la autonomía, desarrollar la institución y asegurar la sostenibilidad de una universidad estatal en el largo plazo.</p>
+                  </div>
+                </div>
+                <div class="mt-6 space-y-4 max-w-5xl text-[1.05rem] leading-8 text-slate-700">
+                  <p>La Universidad de Playa Ancha ha fortalecido progresivamente sus capacidades de planificación estratégica, aseguramiento de la calidad, desarrollo académico y modernización institucional. El desafío de la próxima Rectoría consiste en consolidar una gobernanza que desarrolle e implemente dichas capacidades en un modelo de conducción capaz de fortalecer la confianza de la comunidad universitaria, integrar la planificación con la gestión y asegurar que cada decisión contribuya al cumplimiento de la misión pública de la Universidad. Gobernar una universidad estatal compleja supone desarrollar capacidades permanentes para anticipar escenarios, gestionar la incertidumbre y responder con oportunidad a los cambios del entorno, fortaleciendo la institución, preparada para sostener su desarrollo más allá de las contingencias y de los ciclos administrativos.</p>
+                  <p>Nuestra Rectoría ejercerá un liderazgo estratégico basado en el diálogo, la colaboración y la construcción de acuerdos, promoviendo una cultura institucional sustentada en la transparencia, la integridad, la rendición de cuentas y el uso responsable de los recursos públicos. Al mismo tiempo, impulsará un modelo de gobernanza orientado a fortalecer la sostenibilidad integral de la Universidad, comprendiendo que esta constituye la condición esencial para preservar su autonomía, desarrollar su resiliencia institucional y proyectar, con responsabilidad y visión de largo plazo, una misión pública al servicio de la Región de Valparaíso y del país.</p>
+                </div>
+                <div class="mt-6 rounded-3xl bg-white border border-slate-200 p-5">
+                  <p class="text-sm font-bold text-brand-800">Nuestra convicción</p>
+                  <p class="mt-2 text-slate-700">La autonomía universitaria depende también de la capacidad institucional para ejercerla con responsabilidad, transparencia y orientación al desarrollo de largo plazo.</p>
+                </div>
+                <details class="mt-5 rounded-3xl border border-slate-200 bg-white p-5" open>
+                  <summary class="flex cursor-pointer items-center justify-between gap-4">
+                    <span class="text-lg font-black text-brand-900">Lineamientos estratégicos</span>
+                    <i data-lucide="chevron-down" class="chev w-5 h-5 text-brand-700 transition"></i>
+                  </summary>
+                  <ul class="mt-4 space-y-3 text-slate-700 list-disc pl-5">
+                    <li>Consolidar un modelo de gobernanza estratégica que fortalezca la relación entre los órganos superiores, la planificación institucional, la participación de la comunidad y la toma de decisiones basada en evidencia.</li>
+                    <li>Fortalecer la integración entre planificación estratégica, aseguramiento de la calidad, evaluación institucional, gestión presupuestaria y desarrollo académico.</li>
+                    <li>Impulsar una política permanente de sostenibilidad institucional, anticipación de escenarios, adaptación al entorno y diversificación de fuentes de financiamiento.</li>
+                    <li>Modernizar la gestión universitaria mediante actualización normativa, simplificación de procesos, transformación digital y administración eficiente.</li>
+                    <li>Consolidar una cultura institucional basada en transparencia, integridad, probidad y rendición de cuentas.</li>
+                    <li>Fortalecer la autonomía universitaria mediante capacidades de liderazgo, aprendizaje, innovación y adaptación.</li>
+                  </ul>
+                </details>
+                <details class="mt-4 rounded-3xl border border-slate-200 bg-white p-5">
+                  <summary class="flex cursor-pointer items-center justify-between gap-4">
+                    <span class="text-lg font-black text-brand-900">Compromisos de la Rectoría</span>
+                    <i data-lucide="chevron-down" class="chev w-5 h-5 text-brand-700 transition"></i>
+                  </summary>
+                  <ul class="mt-4 space-y-3 text-slate-700 list-disc pl-5">
+                    <li>Implementaremos una política institucional de sostenibilidad.</li>
+                    <li>Impulsaremos una agenda permanente de modernización institucional.</li>
+                    <li>Consolidaremos una política de transparencia, integridad institucional y rendición de cuentas.</li>
+                    <li>Promoveremos una cultura de liderazgo colaborativo y responsabilidad compartida.</li>
+                  </ul>
+                </details>
+              </article>
+          </div>
+        </section>
+
+        <section id="eje-2" class="content-page page-panel py-16 sm:py-20 bg-white border-y border-slate-200">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <article class="axis-card rounded-[2rem] border border-slate-200 bg-slate-50 p-6 sm:p-8 transition duration-300">
+                <div class="flex items-start gap-4">
+                  <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-900 text-white shadow-soft"><i data-lucide="brain-circuit" class="w-7 h-7 text-brand-400"></i></span>
+                  <div>
+                    <p class="text-xs font-black uppercase tracking-[0.2em] text-brand-700">Eje estratégico II</p>
+                    <h3 class="text-2xl font-black text-brand-900 mt-2">Capacidades Institucionales para una Universidad que Aprende e Innova</h3>
+                    <p class="mt-3 text-slate-700">La calidad de una universidad depende de su capacidad para aprender, innovar y transformar el conocimiento en mejores decisiones.</p>
+                  </div>
+                </div>
+                <div class="mt-6 space-y-4 max-w-5xl text-[1.05rem] leading-8 text-slate-700">
+                  <p>La Universidad de Playa Ancha ha avanzado significativamente en la consolidación de una cultura de planificación, aseguramiento de la calidad y mejora continua. El desafío del próximo período consiste en dar un nuevo paso: evolucionar desde una institución que gestiona adecuadamente sus procesos hacia una universidad que aprende sistemáticamente de su experiencia, integra la evidencia en la toma de decisiones y desarrolla capacidades para anticipar los desafíos del futuro.</p>
+                  <p>Nuestra Rectoría impulsará una gobernanza sustentada en la inteligencia institucional. Ello supone avanzar a una transformación digital, de manera que cada decisión contribuya al desarrollo coherente del proyecto universitario consolidando una visión de futuro. Aprender institucionalmente significa convertir la información en conocimiento, el conocimiento en decisiones y las decisiones en mejores capacidades para cumplir la misión de la Universidad.</p>
+                </div>
+                <div class="mt-6 rounded-3xl bg-white border border-slate-200 p-5">
+                  <p class="text-sm font-bold text-brand-800">Nuestra convicción</p>
+                  <p class="mt-2 text-slate-700">La sostenibilidad institucional depende de comprender oportunamente el entorno, fortalecer la autorregulación y conducir estratégicamente el desarrollo institucional.</p>
+                </div>
+                <details class="mt-5 rounded-3xl border border-slate-200 bg-white p-5" open>
+                  <summary class="flex cursor-pointer items-center justify-between gap-4">
+                    <span class="text-lg font-black text-brand-900">Lineamientos estratégicos</span>
+                    <i data-lucide="chevron-down" class="chev w-5 h-5 text-brand-700 transition"></i>
+                  </summary>
+                  <ul class="mt-4 space-y-3 text-slate-700 list-disc pl-5">
+                    <li>Consolidar un sistema integrado de planificación, seguimiento y evaluación, enmarcado en el Plan Estratégico Institucional, los Planes de Desarrollo y el Sistema Interno de Aseguramiento de la Calidad.</li>
+                    <li>Desarrollar una gestión institucional basada en evidencia, fortaleciendo análisis estratégico, evaluación, inteligencia institucional y aprendizaje organizacional.</li>
+                    <li>Impulsar una cultura permanente de innovación organizacional, revisión continua de procesos y simplificación administrativa.</li>
+                    <li>Consolidar la transformación digital como capacidad estratégica para fortalecer la calidad de la gestión y la experiencia de la comunidad universitaria.</li>
+                    <li>Fortalecer una gestión institucional integrada y colaborativa, promoviendo el diálogo entre unidades académicas y administrativas.</li>
+                    <li>Incorporar la prospectiva institucional y la gestión estratégica del conocimiento para anticipar escenarios y responder a los desafíos de la educación superior.</li>
+                  </ul>
+                </details>
+                <details class="mt-4 rounded-3xl border border-slate-200 bg-white p-5">
+                  <summary class="flex cursor-pointer items-center justify-between gap-4">
+                    <span class="text-lg font-black text-brand-900">Compromisos de la Rectoría</span>
+                    <i data-lucide="chevron-down" class="chev w-5 h-5 text-brand-700 transition"></i>
+                  </summary>
+                  <ul class="mt-4 space-y-3 text-slate-700 list-disc pl-5">
+                    <li>Consolidaremos un modelo integrado de planificación y gestión institucional.</li>
+                    <li>Desarrollaremos capacidades permanentes de inteligencia institucional.</li>
+                    <li>Impulsaremos una agenda permanente de innovación organizacional y transformación digital.</li>
+                    <li>Fortaleceremos una gestión transversal y colaborativa.</li>
+                    <li>Promoveremos una cultura institucional de aprendizaje organizacional.</li>
+                    <li>Consolidaremos un modelo de gestión sustentado en la evidencia, la autorregulación y la innovación.</li>
+                  </ul>
+                </details>
+              </article>
+          </div>
+        </section>
+
+        <section id="eje-3" class="content-page page-panel py-16 sm:py-20">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <article class="axis-card rounded-[2rem] border border-slate-200 bg-slate-50 p-6 sm:p-8 transition duration-300">
+                <div class="flex items-start gap-4">
+                  <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-900 text-white shadow-soft"><i data-lucide="graduation-cap" class="w-7 h-7 text-brand-400"></i></span>
+                  <div>
+                    <p class="text-xs font-black uppercase tracking-[0.2em] text-brand-700">Eje estratégico III</p>
+                    <h3 class="text-2xl font-black text-brand-900 mt-2">Excelencia Académica para una Formación Transformadora</h3>
+                    <p class="mt-3 text-slate-700">La excelencia constituye la expresión contemporánea de la responsabilidad pública de una universidad estatal.</p>
+                  </div>
+                </div>
+                <div class="mt-6 space-y-4 max-w-5xl text-[1.05rem] leading-8 text-slate-700">
+                  <p>La Universidad de Playa Ancha reúne las condiciones para asumir ese desafío. Su trayectoria en educación, la fortaleza en sus diversas disciplinas manifestadas en el desarrollo alcanzado en investigación, creación artística e innovación y su histórico compromiso con los territorios configuran una identidad académica que la distingue dentro del sistema universitario chileno. Esa convergencia de capacidades le permite ofrecer una formación integral, donde el conocimiento dialoga con el pensamiento crítico, la ética y la responsabilidad pública, formando técnicas, técnicos, profesionales, graduadas y graduados capaces de desenvolverse con excelencia en escenarios cada vez más complejos y de contribuir, desde el ejercicio de sus disciplinas, al desarrollo sostenible, democrático y cultural del país.</p>
+                  <p>La Rectoría impulsará un proyecto académico integrado, donde la formación técnica de nivel superior, la formación profesional y el postgrado dialogan permanentemente con la investigación, la creación artística, la innovación y la vinculación con el medio. La excelencia dejará de entenderse como un atributo asociado a funciones específicas para convertirse en una cultura institucional compartida, sustentada en la mejora continua, la integridad académica, la innovación curricular y la calidad de los procesos formativos.</p>
+                </div>
+                <div class="mt-6 rounded-3xl bg-white border border-slate-200 p-5">
+                  <p class="text-sm font-bold text-brand-800">Nuestra convicción</p>
+                  <p class="mt-2 text-slate-700">La calidad académica debe expresarse en la capacidad de formar personas que comprendan críticamente los desafíos de una sociedad en transformación y contribuyan al desarrollo sostenible del país.</p>
+                </div>
+                <details class="mt-5 rounded-3xl border border-slate-200 bg-white p-5" open>
+                  <summary class="flex cursor-pointer items-center justify-between gap-4">
+                    <span class="text-lg font-black text-brand-900">Lineamientos estratégicos</span>
+                    <i data-lucide="chevron-down" class="chev w-5 h-5 text-brand-700 transition"></i>
+                  </summary>
+                  <ul class="mt-4 space-y-3 text-slate-700 list-disc pl-5">
+                    <li>Consolidar una innovación curricular permanente, fortaleciendo la formación interdisciplinaria, el aprendizaje situado y el desarrollo de competencias para los desafíos actuales.</li>
+                    <li>Consolidar el Sistema Interno de Aseguramiento de la Calidad como soporte de la mejora continua y del desarrollo académico.</li>
+                    <li>Fortalecer el postgrado como pilar estratégico para la formación de capital humano avanzado, la generación de conocimiento y el desarrollo de una universidad estatal compleja.</li>
+                    <li>Impulsar una internacionalización estratégica que fortalezca la cooperación académica, las redes internacionales y el desarrollo de iniciativas conjuntas.</li>
+                    <li>Promover una cultura institucional basada en la integridad, la ética, la responsabilidad profesional y el compromiso con el aprendizaje permanente.</li>
+                  </ul>
+                </details>
+                <details class="mt-4 rounded-3xl border border-slate-200 bg-white p-5">
+                  <summary class="flex cursor-pointer items-center justify-between gap-4">
+                    <span class="text-lg font-black text-brand-900">Compromisos de la Rectoría</span>
+                    <i data-lucide="chevron-down" class="chev w-5 h-5 text-brand-700 transition"></i>
+                  </summary>
+                  <ul class="mt-4 space-y-3 text-slate-700 list-disc pl-5">
+                    <li>Consolidaremos un proyecto académico integrado entre la formación de distintos niveles.</li>
+                    <li>Impulsaremos una renovación permanente de los procesos formativos, promoviendo la innovación curricular, el desarrollo docente y metodologías de enseñanza.</li>
+                    <li>Proyectaremos el postgrado como un componente estratégico de una universidad estatal compleja.</li>
+                  </ul>
+                </details>
+              </article>
+          </div>
+        </section>
+
+        <section id="eje-4" class="content-page page-panel py-16 sm:py-20 bg-white border-y border-slate-200">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <article class="axis-card rounded-[2rem] border border-slate-200 bg-slate-50 p-6 sm:p-8 transition duration-300">
+                <div class="flex items-start gap-4">
+                  <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-900 text-white shadow-soft"><i data-lucide="users" class="w-7 h-7 text-brand-400"></i></span>
+                  <div>
+                    <p class="text-xs font-black uppercase tracking-[0.2em] text-brand-700">Eje estratégico IV</p>
+                    <h3 class="text-2xl font-black text-brand-900 mt-2">Comunidad Universitaria y Desarrollo de las Personas</h3>
+                    <p class="mt-3 text-slate-700">La principal fortaleza de una universidad estatal reside en las personas que la integran y en la comunidad que son capaces de construir.</p>
+                  </div>
+                </div>
+                <div class="mt-6 space-y-4 max-w-5xl text-[1.05rem] leading-8 text-slate-700">
+                  <p>La Universidad de Playa Ancha ha construido una tradición que reconoce a las personas como el principal patrimonio de la Institución. Su compromiso con la formación integral, la participación y el desarrollo de su comunidad constituye una fortaleza sobre la cual proyectar una nueva etapa de crecimiento. El desafío de la próxima Rectoría será consolidar una política centrada en las personas que permita atraer, reconocer y proyectar el talento de estudiantes, académicas y académicos, funcionarias y funcionarios, así como fortalecer el vínculo permanente con egresadas, egresados, graduadas y graduados.</p>
+                  <p>Nuestra Rectoría promoverá una cultura institucional donde el mérito, la colaboración, la confianza y el aprendizaje permanente orienten el desarrollo de la comunidad universitaria. Porque una universidad estatal compleja no solo forma personas; también potencia liderazgos, fortalece comunidades y crea las condiciones para que el talento individual se transforme en una capacidad colectiva al servicio de la misión pública de la Universidad.</p>
+                </div>
+                <div class="mt-6 rounded-3xl bg-white border border-slate-200 p-5">
+                  <p class="text-sm font-bold text-brand-800">Nuestra convicción</p>
+                  <p class="mt-2 text-slate-700">Desarrollar el talento, fortalecer la comunidad y proyectar trayectorias académicas, funcionarias y estudiantiles es condición para la excelencia, la innovación y la sostenibilidad institucional.</p>
+                </div>
+                <details class="mt-5 rounded-3xl border border-slate-200 bg-white p-5" open>
+                  <summary class="flex cursor-pointer items-center justify-between gap-4">
+                    <span class="text-lg font-black text-brand-900">Lineamientos estratégicos</span>
+                    <i data-lucide="chevron-down" class="chev w-5 h-5 text-brand-700 transition"></i>
+                  </summary>
+                  <ul class="mt-4 space-y-3 text-slate-700 list-disc pl-5">
+                    <li>Consolidar una política institucional de desarrollo de personas, fortaleciendo trayectorias académicas, funcionarias y estudiantiles a lo largo del ciclo de vida universitaria.</li>
+                    <li>Promover un liderazgo participativo y colaborativo, basado en el diálogo, la corresponsabilidad y la construcción de acuerdos.</li>
+                    <li>Fortalecer el bienestar integral y la calidad de vida universitaria, promoviendo entornos saludables, inclusivos, seguros y respetuosos de la diversidad.</li>
+                    <li>Consolidar mecanismos transparentes para el desarrollo de la carrera académica y funcionaria, el reconocimiento del mérito y el fortalecimiento permanente de capacidades.</li>
+                    <li>Promover una cultura institucional sustentada en el respeto, la equidad, los derechos humanos, la inclusión y la prevención de toda forma de violencia, discriminación o acoso.</li>
+                  </ul>
+                </details>
+                <details class="mt-4 rounded-3xl border border-slate-200 bg-white p-5">
+                  <summary class="flex cursor-pointer items-center justify-between gap-4">
+                    <span class="text-lg font-black text-brand-900">Compromisos de la Rectoría</span>
+                    <i data-lucide="chevron-down" class="chev w-5 h-5 text-brand-700 transition"></i>
+                  </summary>
+                  <ul class="mt-4 space-y-3 text-slate-700 list-disc pl-5">
+                    <li>Implementaremos una Política Institucional de Desarrollo de Personas.</li>
+                    <li>Impulsaremos un modelo de liderazgo participativo.</li>
+                    <li>Desarrollaremos una estrategia institucional de bienestar y calidad de vida.</li>
+                    <li>Fortaleceremos las trayectorias académicas y funcionarias.</li>
+                    <li>Promoveremos una cultura universitaria basada en la confianza, la integridad, el respeto y la colaboración.</li>
+                    <li>Consolidaremos una comunidad universitaria más integrada y participativa.</li>
+                  </ul>
+                </details>
+              </article>
+          </div>
+        </section>
+
+        <section id="eje-5" class="content-page page-panel py-16 sm:py-20">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <article class="axis-card rounded-[2rem] border border-slate-200 bg-slate-50 p-6 sm:p-8 transition duration-300 xl:col-span-2">
+                <div class="flex items-start gap-4">
+                  <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-900 text-white shadow-soft"><i data-lucide="flask-conical" class="w-7 h-7 text-brand-400"></i></span>
+                  <div>
+                    <p class="text-xs font-black uppercase tracking-[0.2em] text-brand-700">Eje estratégico V</p>
+                    <h3 class="text-2xl font-black text-brand-900 mt-2">Investigación, Creación Artística e Innovación con Compromiso Territorial</h3>
+                    <p class="mt-3 text-slate-700">La investigación, la creación y la innovación alcanzan su mayor valor cuando fortalecen el desarrollo de las personas, los territorios y la capacidad del país para comprender y responder a sus desafíos.</p>
+                  </div>
+                </div>
+                <div class="mt-6 space-y-4 max-w-5xl text-[1.05rem] leading-8 text-slate-700">
+                  <p>La Universidad de Playa Ancha ha consolidado una trayectoria que hoy la posiciona como un actor relevante dentro del ecosistema nacional de ciencia, tecnología, conocimiento, creación e innovación. El fortalecimiento de sus capacidades de investigación, creación, innovación y formación de postgrado, junto con su reconocida tradición en educación, artes y humanidades y su estrecha vinculación con los territorios, le han permitido ampliar progresivamente su contribución al desarrollo regional y nacional. Al mismo tiempo, su participación en espacios de gobernanza del sistema CTCI (Política Nacional de Ciencia, Tecnología, Conocimiento e Innovación) refleja una evolución institucional que proyecta a la Universidad como un actor capaz de aportar evidencia, análisis estratégico y reflexión crítica al debate sobre las políticas públicas que orientan el desarrollo científico, cultural y tecnológico del país.</p>
+                  <p>La próxima Rectoría consolidará esa trayectoria fortaleciendo un ecosistema institucional donde la investigación, la creación artística y la innovación se articulen plenamente con la formación de pregrado y postgrado y con la vinculación con el medio. Promoverá una cultura basada en la colaboración, la interdisciplina, la ciencia abierta y la cooperación internacional, ampliando el impacto del conocimiento generado por la Universidad. Asimismo, fortalecerá la presencia institucional de la UPLA en los espacios nacionales e internacionales de gobernanza del conocimiento, contribuyendo al desarrollo de inteligencia estratégica para el ecosistema CTCI y reafirmando el papel de la Universidad como una institución que no sólo genera conocimiento, sino que también contribuye a orientar, desde la evidencia, el futuro del desarrollo científico, educativo, cultural y territorial de la región y el país.</p>
+                </div>
+                <div class="mt-6 rounded-3xl bg-white border border-slate-200 p-5">
+                  <p class="text-sm font-bold text-brand-800">Nuestra convicción</p>
+                  <p class="mt-2 text-slate-700">Las universidades estatales están llamadas no solo a producir conocimiento de excelencia, sino también a contribuir activamente a comprender los desafíos del país y fortalecer capacidades para enfrentarlos desde la evidencia, la colaboración y el bien común.</p>
+                </div>
+                <div class="mt-5 grid lg:grid-cols-2 gap-4">
+                  <details class="rounded-3xl border border-slate-200 bg-white p-5" open>
+                    <summary class="flex cursor-pointer items-center justify-between gap-4">
+                      <span class="text-lg font-black text-brand-900">Lineamientos estratégicos</span>
+                      <i data-lucide="chevron-down" class="chev w-5 h-5 text-brand-700 transition"></i>
+                    </summary>
+                    <ul class="mt-4 space-y-3 text-slate-700 list-disc pl-5">
+                      <li>Consolidar la investigación, la creación artística y la innovación como funciones estratégicas del desarrollo institucional.</li>
+                      <li>Promover una agenda institucional orientada a responder a los desafíos estratégicos de la Región de Valparaíso y del país.</li>
+                      <li>Impulsar una cultura de interdisciplina, colaboración y ciencia abierta.</li>
+                      <li>Fortalecer la innovación con sentido público, la valorización del conocimiento, la innovación social, la transferencia y la apropiación social del conocimiento.</li>
+                      <li>Profundizar la cooperación nacional e internacional mediante redes académicas, alianzas estratégicas e iniciativas colaborativas.</li>
+                      <li>Consolidar el liderazgo institucional de la Universidad en los espacios nacionales e internacionales de gobernanza de la educación superior y del ecosistema CTCI.</li>
+                      <li>Proteger, difundir y poner en valor el patrimonio científico, artístico, cultural y documental de la Universidad.</li>
+                    </ul>
+                  </details>
+                  <details class="rounded-3xl border border-slate-200 bg-white p-5">
+                    <summary class="flex cursor-pointer items-center justify-between gap-4">
+                      <span class="text-lg font-black text-brand-900">Compromisos de la Rectoría</span>
+                      <i data-lucide="chevron-down" class="chev w-5 h-5 text-brand-700 transition"></i>
+                    </summary>
+                    <ul class="mt-4 space-y-3 text-slate-700 list-disc pl-5">
+                      <li>Consolidaremos un ecosistema institucional de investigación, creación e innovación.</li>
+                      <li>Impulsaremos programas interdisciplinarios orientados a responder a desafíos prioritarios para la Región de Valparaíso y el país.</li>
+                      <li>Fortaleceremos las capacidades institucionales para la cooperación científica y la internacionalización.</li>
+                      <li>Ampliaremos la participación de estudiantes de formación técnica de nivel superior, pregrado y postgrado en actividades de investigación, creación e innovación.</li>
+                      <li>Consolidaremos el liderazgo institucional de la Universidad en los espacios de gobernanza de la educación superior y del ecosistema nacional de ciencia, tecnología, conocimiento e innovación.</li>
+                      <li>Impulsaremos una política institucional de ciencia abierta, valorización del conocimiento, apropiación social de la ciencia y gestión del patrimonio universitario.</li>
+                    </ul>
+                  </details>
+                </div>
+              </article>
+          </div>
+        </section>
+
+        <section id="cierre" class="content-page page-panel py-16 sm:py-20 bg-white border-y border-slate-200">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-[1.05fr_.95fr] gap-8 items-start">
+              <article class="rounded-[2rem] border border-brand-100 bg-brand-900 p-8 sm:p-10 shadow-soft" style="background:#164e63 !important;">
+                <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand-300">Palabras finales</p>
+                <h2 class="mt-4 text-3xl sm:text-4xl font-black text-white">Proyectar el futuro desde nuestra identidad</h2>
+                <div class="mt-6 space-y-4 text-cyan-50 text-base sm:text-lg" style="color:#ecfeff !important;">
+                  <p>Las universidades estatales trascienden a quienes circunstancialmente las conducen. Su mayor patrimonio reside en la comunidad que las hace posibles, en la confianza que son capaces de inspirar y en la misión pública que proyectan hacia las próximas generaciones. La responsabilidad de una Rectoría consiste en crear y mantener las condiciones para que ese proyecto universitario siga fortaleciéndose, ampliando su contribución al desarrollo del país y respondiendo, con visión y responsabilidad, a los desafíos de cada época.</p>
+                  <p>La Universidad de Playa Ancha ha construido, a lo largo de su historia, una identidad que la distingue dentro del sistema universitario chileno. Su compromiso con la educación pública, la investigación, la creación artística, la innovación y el desarrollo de los territorios constituye una fortaleza que pertenece a toda su comunidad. Asimismo, las capacidades académicas e institucionales desarrolladas durante décadas representan una base sólida para proyectar una nueva etapa de desarrollo, sin comenzar desde cero ni conformarse con lo ya alcanzado.</p>
+                  <p>La propuesta es conducir esa nueva etapa institucional proyectando hacia el futuro la identidad, las capacidades y la misión pública que la comunidad de la Universidad de Playa Ancha ha construido a lo largo de su historia, con mayor complejidad, excelencia e impacto público.</p>
+                </div>
+              </article>
+              <article class="rounded-[2rem] border border-slate-200 bg-white p-8 sm:p-10 shadow-soft relative overflow-hidden">
+                <div class="quote-mark absolute top-4 right-6">“</div>
+                <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand-700">Cita final del documento</p>
+                <blockquote class="mt-6 text-xl sm:text-2xl font-bold text-brand-900 leading-snug pr-8">
+                  Gobernar la Universidad de Playa Ancha no consiste únicamente en administrar una institución. Significa cuidar un patrimonio público, desarrollar las capacidades que harán posible su futuro y entregar a las próximas generaciones una Universidad más fuerte, más compleja y con mayores posibilidades de contribuir al desarrollo de Chile.
+                </blockquote>
+                <div class="mt-6 h-px w-full bg-slate-200"></div>
+                <p class="mt-6 text-slate-700">Este cierre convoca a la comunidad universitaria a proyectar colectivamente ese patrimonio institucional hacia el futuro, fortaleciendo la misión pública de la Universidad y su aporte al desarrollo del país.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="documento" class="content-page page-panel pb-20 pt-16">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-[2rem] border border-slate-200 bg-white p-6 sm:p-8 shadow-soft">
+              <div class="grid lg:grid-cols-[1.08fr_.92fr] gap-8 items-start">
+                <div>
+                  <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand-700">Currículum vitae</p>
+                  <h2 class="mt-3 text-3xl font-black text-brand-900">Dr. Alberto Donato Madrid Letelier</h2>
+                  <p class="mt-4 max-w-4xl text-[1.05rem] leading-8 text-slate-700">Académico de amplia trayectoria y sólida formación, el Dr. Alberto Madrid Letelier es Profesor de Estado con mención en Castellano y Doctor en Filología Hispánica por la Universidad Complutense de Madrid. Su carrera se caracteriza por una prolífica y diversa producción académica, posicionándolo como una figura clave en el estudio de las artes visuales en Chile, con un enfoque distintivo en la intersección entre imagen, texto y patrimonio. Además, su valiosa experiencia en gestión ha conllevado logros en proyectos emblemáticos a nivel regional y nacional, como el Museo del Grabado, así como en procesos de gestión académica vinculados a decanaturas y a otras unidades institucionales como la producción literaria e impresa de la Universidad.</p>
+
+                  <div class="mt-6 grid sm:grid-cols-2 gap-4 text-sm">
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                      <p class="font-bold text-brand-900">Formación</p>
+                      <p class="mt-2 text-slate-700">Profesor de Estado con mención en Castellano y Doctor en Filología Hispánica por la Universidad Complutense de Madrid.</p>
+                    </div>
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                      <p class="font-bold text-brand-900">Especialidad</p>
+                      <p class="mt-2 text-slate-700">Estudio de las artes visuales en Chile, con énfasis en imagen, texto, patrimonio, crítica e historiografía del arte.</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-8 space-y-6">
+                    <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                      <h3 class="text-xl font-black text-brand-900">1. Conocimientos y habilidades</h3>
+                      <ul class="mt-4 space-y-4 text-slate-700 list-disc pl-5 leading-7">
+                        <li><strong class="text-brand-900">Investigación consolidada:</strong> Su producción científica es cuantiosa y de alto impacto, con artículos publicados en revistas indexadas WoS, Scopus y otras. Destaca su capacidad para abordar temáticas complejas como la historiografía del arte chileno, la crítica de arte y la construcción del gusto estético, incluyendo participación en proyectos Fondecyt como coinvestigador.</li>
+                        <li><strong class="text-brand-900">Liderazgo en formación de posgrado:</strong> Ha demostrado una sólida capacidad como guía y co-guía de tesis de magíster y doctorado, culminando exitosamente 13 investigaciones en la última década, todas en el área de las artes visuales.</li>
+                        <li><strong class="text-brand-900">Experiencia curatorial de alto nivel:</strong> Posee una vasta experiencia práctica como curador, con exposiciones de gran envergadura en instituciones como el Museo Nacional de Bellas Artes, el Museo de Arte Contemporáneo y el Ministerio de las Culturas.</li>
+                        <li><strong class="text-brand-900">Gestión y vinculación:</strong> Su experiencia se extiende a la gestión cultural, la generación de redes, la participación en proyectos colaborativos y la edición de libros y catálogos, evidenciando habilidad para trabajar en equipos multidisciplinarios.</li>
+                      </ul>
+                    </div>
+
+                    <div class="rounded-3xl border border-slate-200 bg-white p-6 shadow-soft">
+                      <h3 class="text-xl font-black text-brand-900">2. Actitudes y aportes al campo</h3>
+                      <ul class="mt-4 space-y-4 text-slate-700 list-disc pl-5 leading-7">
+                        <li><strong class="text-brand-900">Visión interdisciplinaria:</strong> Su línea de investigación principal, “Texto, Arte y Literatura” y “Relaciones Imagen/Palabra”, evidencia una mirada innovadora que trasciende los límites disciplinarios tradicionales, enriqueciendo el estudio del arte y la cultura desde perspectivas filológicas y literarias.</li>
+                        <li><strong class="text-brand-900">Compromiso con la memoria y el patrimonio:</strong> Su trabajo se centra en la resignificación de la noción de arte y en la puesta en valor del patrimonio material e inmaterial, presente en curadurías, investigaciones y tesis vinculadas al grabado, la arquitectura y la memoria histórica chilena.</li>
+                        <li><strong class="text-brand-900">Contribución a la difusión del arte:</strong> A través de sus curadurías, publicaciones y la gestión de exposiciones, ejerce un rol fundamental en la difusión y democratización del arte, facilitando el acceso del público a colecciones patrimoniales y a obras de artistas contemporáneos.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="space-y-5">
+                  <div class="rounded-[2rem] border border-slate-200 bg-white p-3 shadow-soft overflow-hidden">
+                    <img src="https://upla.cl/facultad/arte/wp-content/uploads/2024/05/Alberto-MAdrid-.png" alt="Dr. Alberto Madrid Letelier" class="w-full rounded-[1.5rem] object-cover bg-slate-100">
+                  </div>
+
+                  <div class="rounded-[2rem] border border-brand-100 bg-brand-50 p-6">
+                    <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand-800">Síntesis de perfil</p>
+                    <p class="mt-4 text-slate-700 leading-8">El Dr. Alberto Madrid Letelier conjuga un profundo conocimiento teórico con una destacada capacidad práctica en el ámbito curatorial y de gestión. Su perfil es el de un investigador comprometido con la historia y el patrimonio cultural chileno, con una visión crítica e interdisciplinaria que lo convierte en un activo invaluable para cualquier institución dedicada al arte, la cultura y la educación superior.</p>
+                  </div>
+
+                  <div class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-soft">
+                    <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand-700">Ámbitos de contribución</p>
+                    <ul class="mt-4 space-y-3 text-slate-700 list-disc pl-5">
+                      <li>Investigación en artes visuales chilenas.</li>
+                      <li>Crítica de arte e historiografía.</li>
+                      <li>Dirección y acompañamiento de tesis de posgrado.</li>
+                      <li>Curaduría en museos e instituciones culturales.</li>
+                      <li>Gestión académica, cultural y editorial universitaria.</li>
+                      <li>Puesta en valor del patrimonio y memoria cultural.</li>
+                    </ul>
+                  </div>
+
+                  <div class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-soft relative overflow-hidden">
+                    <div class="quote-mark absolute top-4 right-6">“</div>
+                    <p class="text-sm font-bold uppercase tracking-[0.2em] text-brand-700">Valor académico e institucional</p>
+                    <blockquote class="mt-5 pr-8 text-lg sm:text-xl font-bold text-brand-900 leading-snug">
+                      Una trayectoria que articula investigación, curaduría, patrimonio y gestión, proyectando una contribución sustantiva al desarrollo cultural y universitario.
+                    </blockquote>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+    const pages = Array.from(document.querySelectorAll('#ova-root main > section.content-page[id]'));
+    const pageIds = pages.map(page => page.id);
+    const heroMedia = document.querySelector('.hero-bg-media');
+
+    function updateHeroParallax() {
+      if (!heroMedia) return;
+      const heroSection = document.getElementById('inicio');
+      if (!heroSection || !heroSection.classList.contains('active-page')) {
+        heroMedia.style.setProperty('--hero-parallax', '0px');
+        return;
+      }
+      const rect = heroSection.getBoundingClientRect();
+      const viewportHeight = window.innerHeight || 1;
+      const progress = Math.max(-1, Math.min(1, (rect.top + rect.height * 0.18) / viewportHeight - 0.42));
+      const shift = Math.max(-10, Math.min(22, -progress * 26));
+      heroMedia.style.setProperty('--hero-parallax', `${shift.toFixed(2)}px`);
+    }
+
+    function prepareRevealItems() {
+      pages.forEach(page => {
+        const candidates = Array.from(page.querySelectorAll('h1, h2, h3, .glass-line, article, details, blockquote, .rounded-2xl, .rounded-3xl, .page-actions'));
+        const filtered = candidates.filter((node, index) => {
+          if (node.closest('.page-actions') && !node.classList.contains('page-actions')) return false;
+          return candidates.indexOf(node) === index;
+        });
+
+        filtered.forEach((node, index) => {
+          node.classList.add('reveal-item');
+          if (node.matches('h1, h2, h3, .glass-line, blockquote')) {
+            node.classList.add('reveal-soft');
+          }
+          node.style.setProperty('--reveal-delay', `${Math.min(index * 85, 900)}ms`);
+        });
+      });
+    }
+
+    function triggerReveal(page) {
+      if (!page) return;
+      page.classList.remove('page-is-visible');
+      void page.offsetWidth;
+      requestAnimationFrame(() => {
+        page.classList.add('page-is-visible');
+      });
+    }
+
+    function buildPager() {
+      pages.forEach((page, index) => {
+        const existing = page.querySelector(':scope > .page-actions, :scope .page-actions');
+        if (existing) existing.remove();
+        const wrap = document.createElement('div');
+        wrap.className = 'page-actions';
+        const prevId = pageIds[index - 1];
+        const nextId = pageIds[index + 1];
+
+        if (prevId) {
+          const prev = document.createElement('a');
+          prev.href = `#${prevId}`;
+          prev.className = 'secondary';
+          prev.innerHTML = '<i data-lucide="arrow-left" class="w-4 h-4"></i><span>Anterior</span>';
+          wrap.appendChild(prev);
+        } else {
+          const spacer = document.createElement('span');
+          spacer.className = 'hidden sm:block';
+          wrap.appendChild(spacer);
+        }
+
+        if (nextId) {
+          const next = document.createElement('a');
+          next.href = `#${nextId}`;
+          next.innerHTML = '<span>Siguiente</span><i data-lucide="arrow-right" class="w-4 h-4"></i>';
+          wrap.appendChild(next);
+        }
+
+        const target = page.firstElementChild || page;
+        target.appendChild(wrap);
+      });
+    }
+
+    function showPage(id) {
+      const safeId = pageIds.includes(id) ? id : 'inicio';
+      let activePage = null;
+      pages.forEach(page => {
+        const isActive = page.id === safeId;
+        page.classList.toggle('active-page', isActive);
+        page.classList.toggle('page-is-visible', false);
+        page.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+        if (isActive) activePage = page;
+      });
+      if (window.location.hash !== `#${safeId}`) {
+        history.replaceState(null, '', `#${safeId}`);
+      }
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      document.querySelectorAll('nav a, .mobile-link').forEach(link => {
+        const active = link.getAttribute('href') === `#${safeId}`;
+        link.classList.toggle('text-brand-400', active);
+      });
+      updateHeroParallax();
+      triggerReveal(activePage);
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    if (toggle && mobileMenu) {
+      toggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('open');
+      });
+    }
+
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    document.querySelectorAll('#ova-root a[href^="#"]').forEach(link => {
+      link.addEventListener('click', (event) => {
+        const href = link.getAttribute('href');
+        const id = href ? href.slice(1) : '';
+        if (pageIds.includes(id)) {
+          event.preventDefault();
+          showPage(id);
+          mobileMenu.classList.remove('open');
+        }
+      });
+    });
+
+    buildPager();
+    prepareRevealItems();
+    showPage((window.location.hash || '#inicio').slice(1));
+    window.addEventListener('hashchange', () => showPage((window.location.hash || '#inicio').slice(1)));
+    window.addEventListener('scroll', updateHeroParallax, { passive: true });
+    window.addEventListener('resize', updateHeroParallax);
+    updateHeroParallax();
+
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
